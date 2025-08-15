@@ -1,68 +1,82 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-700 to-slate-900 p-4">
-    <div class="w-full max-w-md bg-white/10 backdrop-blur-lg shadow-lg rounded-lg p-6">
-      <!-- Logo -->
-      <div class="flex justify-center">
-       <div class="w-23 h-23 rounded-full bg-gray-500 p-5">
-      <img src="@/assets/img/logo1.png" alt="Turbo Receipt Logo" class="w-13 h-13 rounded-md shadow-md bg-white">
-      </div>
-      </div>
-
-      <!-- Title -->
-      <h2 class="text-center text-white text-2xl font-bold mt-4">Welcome to Turbo Receipt</h2>
-      <p class="text-center text-gray-300 text-sm">Log in to manage your receipts</p>
-
-      <!-- Login Form -->
-      <form @submit.prevent="login" class="mt-6 space-y-4">
-        <div>
-          <label for="email" class="block text-gray-300">Email</label>
-          <input 
-            id="email" 
-            v-model="email"
-            type="email" 
-            placeholder="Enter your email"
-            class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-400"
-            required
+  <div class="min-h-screen bg-neutral-950 text-neutral-100">
+    <div class="mx-auto max-w-[1200px] px-4 py-10 grid place-items-center">
+      <div
+        class="w-full max-w-md rounded-2xl bg-neutral-900/70 border border-neutral-800 p-6"
+      >
+        <div class="flex items-center gap-2 text-neutral-300 mb-4">
+          <img
+            src="@/assets/img/soundnest.svg"
+            alt="SoundNest"
+            class="h-6 w-auto"
           />
         </div>
 
-        <div>
-          <label for="password" class="block text-gray-300">Password</label>
-          <input 
-            id="password" 
-            v-model="password"
-            type="password" 
-            placeholder="Enter your password"
-            class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-400"
-            required
-          />
+        <h2 class="text-xl font-semibold">Sign in</h2>
+        <p class="text-neutral-400 text-sm">Welcome back</p>
+
+        <form @submit.prevent="login" class="mt-6 space-y-4">
+          <div>
+            <label for="email" class="block text-sm text-neutral-400"
+              >Email</label
+            >
+            <input
+              id="email"
+              v-model="email"
+              type="email"
+              placeholder="you@example.com"
+              class="w-full p-3 rounded-lg bg-neutral-800/70 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="password" class="block text-sm text-neutral-400"
+              >Password</label
+            >
+            <input
+              id="password"
+              v-model="password"
+              type="password"
+              placeholder="••••••••"
+              class="w-full p-3 rounded-lg bg-neutral-800/70 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full rounded-full bg-emerald-500 text-black font-semibold px-6 py-3 hover:bg-emerald-400"
+          >
+            Sign in
+          </button>
+        </form>
+
+        <div class="text-center mt-4 text-neutral-400 text-sm">
+          <p>
+            Don't have an account?
+            <router-link to="/signup" class="text-emerald-400 hover:underline"
+              >Sign up</router-link
+            >
+          </p>
         </div>
-
-        <button 
-          type="submit"
-          class="w-full bg-teal-500 hover:bg-teal-600 text-white py-3 rounded-lg font-bold transition-all duration-300"
-        >
-          Log In
-        </button>
-      </form>
-
-      <!-- Links -->
-      <div class="text-center mt-4 text-gray-300 text-sm">
-        <p>Don't have an account? <a href="/signup" class="text-teal-400 hover:underline">Sign up</a></p>
-        <p class="mt-2"><a href="#" class="text-teal-400 hover:underline">Forgot password?</a></p>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref } from "vue";
+import { useRouter } from "vue-router";
+import { authStore } from "@/stores/auth";
 
-const email = ref('');
-const password = ref('');
+const router = useRouter();
+const email = ref("");
+const password = ref("");
 
 function login() {
-  console.log("Logging in with:", email.value, password.value);
-  // Add authentication logic here
+  if (!email.value || !password.value) return;
+  authStore.signIn(email.value);
+  router.push("/");
 }
 </script>

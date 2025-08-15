@@ -1,13 +1,10 @@
 <template>
-  <router-view />
-  <FloatingMenu />
+  <div class="min-h-screen bg-neutral-900 text-white">
+    <SiteNav />
+    <router-view />
+  </div>
 </template>
 
 <script setup>
-import FloatingMenu from "./components/FloatingMenu.vue";
-// No additional logic needed - router-view handles all routing
+import SiteNav from "@/components/SiteNav.vue";
 </script>
-
-<style scoped>
-/* Global styles can go here if needed */
-</style>
